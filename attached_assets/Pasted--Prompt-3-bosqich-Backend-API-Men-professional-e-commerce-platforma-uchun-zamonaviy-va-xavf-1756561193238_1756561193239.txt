@@ -1,0 +1,111 @@
+⚙️ Prompt (3-bosqich — Backend API):
+"Men professional e-commerce platforma uchun zamonaviy va xavfsiz backend API yaratmoqchiman. Iltimos, quyidagi talablarga mos ravishda to'liq backend API arxitektura hujjatini tayyorlang:
+
+🎯 Umumiy maqsad:
+RESTful API (yoki GraphQL, agar tanlansa)
+Xavfsiz, tez, ishonchli va kengaytiriladigan API
+JWT autentifikatsiya
+Ma'lumotlar validatsiyasi va himoya
+🧰 Texnologiya stack:
+Backend: Node.js + Express (yoki Python + FastAPI/Django, agar Python tanlansa)
+Database: PostgreSQL (yoki MongoDB, agar NoSQL kerak bo'lsa)
+ORM: Sequelize yoki Prisma (Node.js uchun)
+Auth: JWT + bcrypt
+Xavfsizlik: Helmet, CORS, rate limiting
+Caching: Redis (ixtiyoriy)
+Logging: Winston yoki morgan
+Test: Jest + Supertest
+Deploy: Render/Web Service (Node.js)
+📁 Loyiha tuzilmasi (Folder Structure):
+
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+/src
+  /controllers     // biznes mantiq
+  /routes          // API endpointlari
+  /models          // database modellar
+  /middleware      // autentifikatsiya, validatsiya, xato qaytarish
+  /services        // tashqi servislar bilan ishlash
+  /utils           // yordamchi funksiyalar
+  /config          // database, JWT, environment
+  /validators      // kiruvchi ma'lumotlarni tekshirish
+  /tests           // unit va integratsion testlar
+  server.js        // asosiy server fayli
+🔐 Autentifikatsiya & Avtorizatsiya:
+JWT orqali foydalanuvchi kirishi (login/register)
+bcrypt orqali parolni shifrlash
+Access/Refresh token (ixtiyoriy)
+Role-based access (foydalanuvchi, admin)
+Har bir so'rovda Authorization: Bearer <token> header tekshiriladi
+🔄 Asosiy API Endpointlari:
+Auth:
+POST /api/auth/register – Ro'yxatdan o'tish
+POST /api/auth/login – Kirish
+POST /api/auth/refresh – Tokenni yangilash
+GET /api/auth/me – Foydalanuvchi ma'lumotlarini olish
+Mahsulotlar:
+GET /api/products – Mahsulotlarni olish (filtrlash, sahifalash)
+GET /api/products/:id – Bitta mahsulot
+POST /api/products – Mahsulot qo'shish (faqat admin)
+PUT /api/products/:id – Mahsulotni tahrirlash (faqat admin)
+DELETE /api/products/:id – Mahsulotni o'chirish (faqat admin)
+Kategoriyalar:
+GET /api/categories – Barcha kategoriyalar
+POST /api/categories – Kategoriya qo'shish (faqat admin)
+Savat:
+GET /api/cart – Foydalanuvchi savatini olish
+POST /api/cart – Savatga mahsulot qo'shish
+PUT /api/cart/:id – Savatdagi mahsulotni yangilash
+DELETE /api/cart/:id – Savatdan mahsulotni o'chirish
+Buyurtmalar:
+GET /api/orders – Foydalanuvchi buyurtmalari
+GET /api/orders/:id – Bitta buyurtma
+POST /api/orders – Yangi buyurtma yaratish
+PUT /api/orders/:id/status – Buyurtma holatini o'zgartirish (faqat admin)
+Foydalanuvchilar:
+GET /api/users – Barcha foydalanuvchilar (faqat admin)
+GET /api/users/:id – Bitta foydalanuvchi (faqat admin)
+PUT /api/users/profile – Foydalanuvchi profilini yangilash
+GET /api/users/wishlist – Sevimlilar ro'yxati
+POST /api/users/wishlist – Sevimlilarga qo'shish
+DELETE /api/users/wishlist/:id – Sevimlilardan o'chirish
+To'lov:
+POST /api/payment/create – To'lov sessiyasini yaratish
+POST /api/payment/webhook – To'lov statusini qabul qilish
+🛡️ Xavfsizlik:
+CORS sozlamalari
+Rate limiting (bir IP dan ortiq so'rovni cheklash)
+XSS va CSRF himoyasi
+Ma'lumotlarni validatsiya qilish (Joi yoki express-validator)
+Parollarni bcrypt orqali shifrlash
+JWT tokenni expire qilish
+🧪 Testlash:
+Har bir endpoint uchun unit va integratsion testlar
+Jest + Supertest dan foydalanish
+Test database dan foydalanish
+📦 Deploy:
+Environment variables (.env fayl)
+Database connection
+Logging
+Error handling middleware
+Render/Web Service uchun tayyor
+📋 Talablarga javob:
+Barcha texnologiyalar stackini sanab o'ting
+Loyiha tuzilmasini tushuntiring
+Har bir endpoint uchun metod, URL, body, response
+Autentifikatsiya va avtorizatsiya qanday amalga oshiriladi?
+Xavfsizlik choralarini izohlang
+Testlash strategiyasi
+Deploy qilish uchun ko'rsatmalar
+Iltimos, barcha talablarga mos ravishda professional backend API arxitektura hujjatini tayyorlang. API xavfsiz, tez va kengaytiriladigan bo'lishi kerak." 
+
