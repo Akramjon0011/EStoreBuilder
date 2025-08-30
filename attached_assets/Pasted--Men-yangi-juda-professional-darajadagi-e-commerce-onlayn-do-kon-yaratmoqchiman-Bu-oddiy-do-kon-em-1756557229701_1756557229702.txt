@@ -1,0 +1,80 @@
+"Men yangi, juda professional darajadagi e-commerce onlayn do'kon yaratmoqchiman. Bu oddiy do'kon emas, balki zamonaviy ilovalar kabi ishlaydigan, foydalanuvchilarni jalb qiluvchi, innovatsion funksiyalarga ega bo'lgan platforma bo'lishi kerak.
+
+🎯 Umumiy maqsad:
+Dunyo darajasidagi e-commerce platformalariga qiyoslanadigan sayt yaratish
+Foydalanuvchi tajribasi (UX) maksimal darajada professional
+Ishlash tezligi va ishonchlilik
+Biznes rivojlanishi uchun tayyor
+🎨 Dizayn talablari:
+Minimalistik, zamonaviy, elegant dizayn
+Dark/Light mode o'zgarishi
+Motion UI/animatsiyalar (scroll, hover, loading)
+3D mahsulot ko'rsatish (agar imkoniyat bo'lsa)
+Custom cursor va scroll effektlar
+Responsive dizayn (mobil, planshet, kompyuter)
+🚀 Foydalanuvchi tajribasi (UX/UI):
+Onboarding screen (foydalanuvchi uchun kirish ekran)
+Personalizatsiya: Tavsiya etilgan mahsulotlar
+Savatni saqlash (foydalanuvchi qaytib kelsa ham)
+Bir bosishda xarid (Buy Now)
+Savatda mahsulotni swipe orqali o'chirish
+Yetkazib berish vaqti kalkulyatori
+Wishlist (Sevimlilar)
+Multi-til qo'llab-quvvatlash (O'zbek, Rus, Ingliz)
+⚙️ Asosiy funksiyalar:
+1. Foydalanuvchi kabineti:
+Ro'yxatdan o'tish/Kirish (email, Google, Facebook)
+Profilni tahrirlash
+Oldingi buyurtmalar
+Sevimlilar ro'yxati
+Mening manzillarim
+Bonus ballar tizimi
+2. Mahsulotlar:
+Kategoriyalar bo'yicha filtrlash
+Qidiruv (AI bilan izlash)
+Mahsulotni 360 darajada ko'rish
+Reyting va sharhlar
+O'lcham jadvali
+Mahsulotni solishtirish
+3. Savat va Buyurtma:
+Mahsulotlarni miqdorini o'zgartirish
+Umumiy narxni hisoblash
+Chegirmalar avtomatik qo'llanilsin
+Ko'p bosqichli buyurtma jarayoni
+Yetkazib berish va to'lov usullari
+Buyurtmani kuzatish (real-time)
+4. To'lov tizimlari:
+Click, Payme, Uzcard, Stripe, PayPal
+To'lov muvaffaqiyatini tasdiqlash
+To'lov tarixi
+5. Admin panel:
+Mahsulotlarni boshqarish
+Buyurtmalarni kuzatish
+Foydalanuvchilarni boshqarish
+Aksiya va chegirmalarni boshqarish
+Hisobotlar (savdo, foydalanuvchilar, mahsulotlar)
+📱 Ilova kabi funksiyalar:
+Push-xabarlar (chegirmalar, buyurtma holati)
+Offline rejim (savatni saqlash)
+Geolokatsiya (eng yaqin do'konni topish)
+QR kod orqali mahsulot qo'shish
+Voice search (ovoz bilan qidirish)
+AR (Augmented Reality) mahsulotni sinab ko'rish
+🛡️ Xavfsizlik:
+Foydalanuvchi ma'lumotlarini himoyalash
+JWT/PASSPORT autentifikatsiya
+XSS, CSRF himoya
+To'lov tizimlari uchun tokenlash
+📊 Marketing tayyorgarlik:
+Google Analytics integratsiyasi
+SEO optimallashtirilgan
+Social media share
+Email marketing integratsiyasi
+Affiliate (hamkorlik) dasturi
+🚀 Texnik talablari:
+Tez ishlash (Google PageSpeed 95+ ball)
+Server-side rendering (SSR) yoki SSG
+Progressive Web App (PWA) qilish
+CDN integratsiyasi
+CI/CD pipeline
+Iltimos, barcha talablarga mos ravishda professional darajali e-commerce platforma yarating. Sayt zamonaviy, chiroyli, ishonchli va biznes uchun tayyor bo'lishi kerak." 
