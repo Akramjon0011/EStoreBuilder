@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { CartSidebar } from "@/components/Cart/CartSidebar";
+import { MobileBottomNav } from "./MobileBottomNav";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -22,6 +23,7 @@ export function Layout({ children }: LayoutProps) {
       </main>
       <Footer />
       <CartSidebar isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      <MobileBottomNav />
       {isCartOpen && (
         <div 
           className="fixed inset-0 bg-black/50 z-40 transition-opacity duration-300"

@@ -294,8 +294,8 @@ export default function Admin() {
                 <Input
                   id="stock"
                   type="number"
-                  value={formData.stock}
-                  onChange={(e) => setFormData({ ...formData, stock: parseInt(e.target.value) })}
+                  value={formData.stock || 0}
+                  onChange={(e) => setFormData({ ...formData, stock: parseInt(e.target.value) || 0 })}
                   data-testid="input-product-stock"
                 />
               </div>
@@ -321,7 +321,7 @@ export default function Admin() {
               <div className="flex items-center space-x-2">
                 <Switch
                   id="isFeatured"
-                  checked={formData.isFeatured}
+                  checked={formData.isFeatured || false}
                   onCheckedChange={(checked) => setFormData({ ...formData, isFeatured: checked })}
                   data-testid="switch-product-featured"
                 />
@@ -330,7 +330,7 @@ export default function Admin() {
               <div className="flex items-center space-x-2">
                 <Switch
                   id="isActive"
-                  checked={formData.isActive}
+                  checked={formData.isActive || false}
                   onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
                   data-testid="switch-product-active"
                 />
@@ -444,7 +444,7 @@ export default function Admin() {
             <div className="flex items-center space-x-2">
               <Switch
                 id="catIsActive"
-                checked={formData.isActive}
+                checked={formData.isActive || false}
                 onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
                 data-testid="switch-category-active"
               />

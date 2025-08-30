@@ -12,6 +12,8 @@ import NotFound from "@/pages/not-found";
 import Landing from "@/pages/Landing";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
+import ProductDetail from "@/pages/ProductDetail";
+import Checkout from "@/pages/Checkout";
 import Profile from "@/pages/Profile";
 import Admin from "@/pages/Admin";
 
@@ -27,6 +29,8 @@ function Router() {
           <>
             <Route path="/" component={Home} />
             <Route path="/products" component={Products} />
+            <Route path="/products/:slug" component={ProductDetail} />
+            <Route path="/checkout" component={Checkout} />
             <Route path="/profile" component={Profile} />
             <Route path="/admin" component={Admin} />
           </>

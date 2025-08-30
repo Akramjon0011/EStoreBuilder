@@ -118,26 +118,27 @@ export class DatabaseStorage implements IStorage {
 
   // Product operations
   async getProducts(params?: { categoryId?: string; search?: string; featured?: boolean; limit?: number; offset?: number }): Promise<Product[]> {
-    let query = db.select().from(products).where(eq(products.isActive, true));
+    const conditions = [eq(products.isActive, true)];
 
     if (params?.categoryId) {
-      query = query.where(eq(products.categoryId, params.categoryId));
+      conditions.push(eq(products.categoryId, params.categoryId));
     }
 
     if (params?.search) {
-      query = query.where(
-        or(
-          ilike(products.name, `%${params.search}%`),
-          ilike(products.description, `%${params.search}%`)
-        )
+      const searchCondition = or(
+        ilike(products.name, `%${params.search}%`),
+        ilike(products.description, `%${params.search}%`)
       );
+      if (searchCondition) {
+        conditions.push(searchCondition);
+      }
     }
 
     if (params?.featured) {
-      query = query.where(eq(products.isFeatured, true));
+      conditions.push(eq(products.isFeatured, true));
     }
 
-    query = query.orderBy(desc(products.createdAt));
+    let query = db.select().from(products).where(and(...conditions)).orderBy(desc(products.createdAt));
 
     if (params?.limit) {
       query = query.limit(params.limit);
@@ -180,12 +181,17 @@ export class DatabaseStorage implements IStorage {
 
   // Cart operations
   async getCartItems(userId: string): Promise<(CartItem & { product: Product })[]> {
-    return await db
+    const result = await db
       .select()
       .from(cartItems)
       .innerJoin(products, eq(cartItems.productId, products.id))
       .where(eq(cartItems.userId, userId))
       .orderBy(desc(cartItems.createdAt));
+    
+    return result.map(row => ({
+      ...row.cart_items,
+      product: row.products
+    }));
   }
 
   async addToCart(item: InsertCartItem): Promise<CartItem> {
@@ -199,7 +205,7 @@ export class DatabaseStorage implements IStorage {
       // Update quantity
       const [updatedItem] = await db
         .update(cartItems)
-        .set({ quantity: existingItem.quantity + item.quantity, updatedAt: new Date() })
+        .set({ quantity: (existingItem.quantity || 0) + (item.quantity || 1), updatedAt: new Date() })
         .where(eq(cartItems.id, existingItem.id))
         .returning();
       return updatedItem;
@@ -229,12 +235,17 @@ export class DatabaseStorage implements IStorage {
 
   // Wishlist operations
   async getWishlistItems(userId: string): Promise<(WishlistItem & { product: Product })[]> {
-    return await db
+    const result = await db
       .select()
       .from(wishlistItems)
       .innerJoin(products, eq(wishlistItems.productId, products.id))
       .where(eq(wishlistItems.userId, userId))
       .orderBy(desc(wishlistItems.createdAt));
+    
+    return result.map(row => ({
+      ...row.wishlist_items,
+      product: row.products
+    }));
   }
 
   async addToWishlist(item: InsertWishlistItem): Promise<WishlistItem> {
@@ -269,7 +280,10 @@ export class DatabaseStorage implements IStorage {
 
     return {
       ...order,
-      orderItems: items,
+      orderItems: items.map(row => ({
+        ...row.order_items,
+        product: row.products
+      })),
     };
   }
 

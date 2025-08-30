@@ -46,7 +46,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center space-y-4">
             <h1 className="text-4xl lg:text-5xl font-bold text-foreground" data-testid="text-welcome">
-              Welcome back, {user?.firstName || "there"}!
+              Welcome back, {(user as any)?.firstName || "there"}!
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Discover new arrivals, check your orders, and continue your premium shopping journey.

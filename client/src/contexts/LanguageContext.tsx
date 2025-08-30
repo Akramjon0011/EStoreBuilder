@@ -115,6 +115,11 @@ const translations: Translations = {
     uz: "Xatolik yuz berdi",
     ru: "Что-то пошло не так"
   },
+  "common.success": {
+    en: "Success",
+    uz: "Muvaffaqiyat",
+    ru: "Успех"
+  },
   "common.login": {
     en: "Log In",
     uz: "Kirish",
@@ -124,6 +129,50 @@ const translations: Translations = {
     en: "Log Out",
     uz: "Chiqish",
     ru: "Выйти"
+  },
+  
+  // Cart and Wishlist
+  "cart.updated": {
+    en: "Cart Updated",
+    uz: "Savat Yangilandi",
+    ru: "Корзина Обновлена"
+  },
+  "cart.itemAdded": {
+    en: "Item added to cart successfully",
+    uz: "Mahsulot savatga muvaffaqiyatli qo'shildi",
+    ru: "Товар успешно добавлен в корзину"
+  },
+  "cart.failedToAdd": {
+    en: "Failed to add item to cart",
+    uz: "Mahsulotni savatga qo'shishda xatolik",
+    ru: "Не удалось добавить товар в корзину"
+  },
+  "wishlist.added": {
+    en: "Added to wishlist",
+    uz: "Sevimlilar ro'yxatiga qo'shildi",
+    ru: "Добавлено в избранное"
+  },
+  "wishlist.failedToAdd": {
+    en: "Failed to add to wishlist",
+    uz: "Sevimlilar ro'yxatiga qo'shishda xatolik",
+    ru: "Не удалось добавить в избранное"
+  },
+  
+  // Checkout
+  "checkout.orderPlaced": {
+    en: "Order placed successfully!",
+    uz: "Buyurtma muvaffaqiyatli berildi!",
+    ru: "Заказ успешно размещен!"
+  },
+  "checkout.orderFailed": {
+    en: "Failed to place order",
+    uz: "Buyurtma berishda xatolik",
+    ru: "Не удалось разместить заказ"
+  },
+  "checkout.emptyCart": {
+    en: "Your cart is empty",
+    uz: "Savat bo'sh",
+    ru: "Ваша корзина пуста"
   }
 };
 
@@ -131,6 +180,7 @@ interface LanguageContextType {
   language: Language;
   setLanguage: (language: Language) => void;
   t: (key: string) => string;
+  currentLang: Language;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -159,7 +209,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, t, currentLang: language }}>
       {children}
     </LanguageContext.Provider>
   );

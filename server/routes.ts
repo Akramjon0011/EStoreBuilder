@@ -74,6 +74,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/products/slug/:slug', async (req, res) => {
+    try {
+      const product = await storage.getProductBySlug(req.params.slug);
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+      res.json(product);
+    } catch (error) {
+      console.error("Error fetching product by slug:", error);
+      res.status(500).json({ message: "Failed to fetch product" });
+    }
+  });
+
   app.get('/api/products/:id', async (req, res) => {
     try {
       const product = await storage.getProduct(req.params.id);
@@ -211,10 +224,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Order routes
+  app.post('/api/orders', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { order, items } = req.body;
+      
+      // Create the order with user ID
+      const orderWithUser = {
+        ...order,
+        userId,
+        customerInfo: JSON.stringify(order.customerInfo),
+        shippingAddress: JSON.stringify(order.shippingAddress),
+      };
+      
+      const newOrder = await storage.createOrder(orderWithUser, items);
+      res.status(201).json(newOrder);
+    } catch (error) {
+      console.error("Error creating order:", error);
+      res.status(500).json({ message: "Failed to create order" });
+    }
+  });
+
   app.get('/api/orders', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const orders = await storage.getOrders(userId);
+      const orders = await storage.getOrders();
+      res.json(orders);
+    } catch (error) {
+      console.error("Error fetching orders:", error);
+      res.status(500).json({ message: "Failed to fetch orders" });
+    }
+  });
+
+  app.get('/api/orders/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const order = await storage.getOrder(req.params.id);
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      res.json(order);
+    } catch (error) {
+      console.error("Error fetching order:", error);
+      res.status(500).json({ message: "Failed to fetch order" });
+    }
+  });
+
+  // Additional route - duplicate to be removed
+  app.get('/api/admin/orders', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const orders = await storage.getOrders();
       res.json(orders);
     } catch (error) {
       console.error("Error fetching orders:", error);

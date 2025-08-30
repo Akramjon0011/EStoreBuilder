@@ -46,9 +46,9 @@ export default function Profile() {
             <CardContent className="pt-6">
               <div className="flex items-center space-x-4">
                 <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
-                  {user?.profileImageUrl ? (
+                  {(user as any)?.profileImageUrl ? (
                     <img 
-                      src={user.profileImageUrl} 
+                      src={(user as any).profileImageUrl} 
                       alt="Profile" 
                       className="w-16 h-16 rounded-full object-cover"
                       data-testid="img-profile"
@@ -59,13 +59,13 @@ export default function Profile() {
                 </div>
                 <div>
                   <h1 className="text-2xl font-bold" data-testid="text-user-name">
-                    {user?.firstName && user?.lastName ? 
-                      `${user.firstName} ${user.lastName}` : 
-                      user?.email || "User"
+                    {(user as any)?.firstName && (user as any)?.lastName ? 
+                      `${(user as any).firstName} ${(user as any).lastName}` : 
+                      (user as any)?.email || "User"
                     }
                   </h1>
                   <p className="text-muted-foreground" data-testid="text-user-email">
-                    {user?.email}
+                    {(user as any)?.email}
                   </p>
                 </div>
                 <div className="ml-auto">
@@ -138,25 +138,25 @@ export default function Profile() {
                 <div>
                   <label className="text-sm font-medium">First Name</label>
                   <div className="text-muted-foreground" data-testid="text-first-name">
-                    {user?.firstName || "Not provided"}
+                    {(user as any)?.firstName || "Not provided"}
                   </div>
                 </div>
                 <div>
                   <label className="text-sm font-medium">Last Name</label>
                   <div className="text-muted-foreground" data-testid="text-last-name">
-                    {user?.lastName || "Not provided"}
+                    {(user as any)?.lastName || "Not provided"}
                   </div>
                 </div>
                 <div>
                   <label className="text-sm font-medium">Email</label>
                   <div className="text-muted-foreground" data-testid="text-email">
-                    {user?.email}
+                    {(user as any)?.email}
                   </div>
                 </div>
                 <div>
                   <label className="text-sm font-medium">Member Since</label>
                   <div className="text-muted-foreground" data-testid="text-member-since">
-                    {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : "Unknown"}
+                    {(user as any)?.createdAt ? new Date((user as any).createdAt).toLocaleDateString() : "Unknown"}
                   </div>
                 </div>
               </CardContent>

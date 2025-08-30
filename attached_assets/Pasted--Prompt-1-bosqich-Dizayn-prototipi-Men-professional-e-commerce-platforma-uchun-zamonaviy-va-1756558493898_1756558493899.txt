@@ -1,0 +1,71 @@
+🎨 Prompt (1-bosqich — Dizayn prototipi):
+"Men professional e-commerce platforma uchun zamonaviy va ilovalarga qiyoslanadigan dizayn prototipini yaratmoqchiman. Iltimos, quyidagi talablarga mos ravishda Figma yoki boshqa UI/UX dizayn vositasida to'liq vizual prototip yarating:
+
+🎯 Umumiy maqsad:
+Foydalanuvchilarni jalb qiluvchi, intuitiv, zamonaviy interfeys
+Ilovalar kabi tezkor va oson navigatsiya
+Dark/Light mode qo'llab-quvvatlash
+📐 Sahifalar tuzilmasi:
+1. Bosh sahifa (Home Page):
+Dynamic hero banner (slider yoki video)
+CTA tugmalar: 'Shop Now', 'New Arrivals'
+Kategoriyalar ro'yxati (ikonka + matn)
+'Trenddagi mahsulotlar', 'Chegirmalar', 'Yangi mahsulotlar'
+'Bizning afzalliklarimiz' (3 ta card)
+Footer (foydali havolalar, ijtimoiy tarmoqlar, email obuna)
+2. Mahsulotlar sahifasi (Products Page):
+Kategoriyalar sidebar yoki top filter
+Filtrlash: narx, rang, o'lcham, reyting
+Grid/List view o'zgarishi
+Har bir mahsulot uchun card (rasm, nomi, narxi, reyting)
+3. Mahsulot ichki sahifasi (Product Detail Page):
+Mahsulot rasmlari (360° yoki slider)
+Nom, narx, tavsif
+O'lchamlar, ranglar
+Reyting va sharhlar
+'Savatga qo'shish', 'Bir bosishda xarid', 'Sevimlilarga qo'shish'
+O'xshash mahsulotlar
+4. Savat (Shopping Cart):
+Mahsulotlar ro'yxati (rasm, nomi, narxi, miqdor)
+Miqdorni o'zgartirish, o'chirish (swipe)
+Chegirmalar avtomatik hisoblanadi
+Umumiy narx
+'Buyurtma berish' tugmasi
+5. Buyurtma berish (Checkout):
+Foydalanuvchi ma'lumotlari (ism, email, telefon)
+Yetkazib berish manzili
+To'lov usullari (Click, Payme, karta)
+Buyurtma sharhi
+'Buyurtmani tasdiqlash' tugmasi
+6. Foydalanuvchi kabineti (User Dashboard):
+Profil ma'lumotlari
+Oldingi buyurtmalar
+Sevimlilar ro'yxati
+Mening manzillarim
+Bonus ballar
+7. Blog sahifasi (agar kerak bo'lsa):
+Maqolalar ro'yxati
+Kategoriyalar
+Qidiruv
+🎨 Dizayn talablari:
+Minimalistik, elegant, zamonaviy
+Tipografiya: Sans-serif shriftlar (masalan: Inter, Poppins)
+Ranglar: Asosiy rang + aktsent ranglar (pastel yoki neon)
+Dark/Light mode o'zgarishi
+Hover effektlar, loading animatsiyalar, scroll effektlar
+Custom cursor (agar ilova darajasida bo'lsa)
+Responsive dizayn (mobil, planshet, kompyuter)
+📱 Ilova kabi funksiyalar (UI da namoyish etish):
+Bottom navigation bar (mobil uchun)
+Pull-to-refresh
+Swipe to delete
+Skeleton loading
+Empty state (bo'sh sahifalar uchun)
+📋 Talablarga javob:
+Barcha sahifalar uchun wireframe va high-fidelity dizayn
+Dark/Light mode variantlari
+Component library (tugmalar, inputlar, kartochkalar)
+Style guide (ranglar, shriftlar, bo'shliqlar)
+Prototip animatsiyalari (foydalanuvchi oqimi)
+Iltimos, barcha talablarga mos ravishda professional dizayn prototipi yarating. Dizayn zamonaviy, intuitiv va foydalanuvchilarni jalb qiluvchi bo'lishi kerak." 
+

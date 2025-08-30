@@ -122,7 +122,7 @@ export function CartSidebar({ isOpen, onClose }: CartSidebarProps) {
               </span>
             </div>
             <Button
-              onClick={handleCheckout}
+              onClick={() => window.location.href = "/checkout"}
               className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
               data-testid="button-checkout"
             >
