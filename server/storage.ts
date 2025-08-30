@@ -138,17 +138,17 @@ export class DatabaseStorage implements IStorage {
       conditions.push(eq(products.isFeatured, true));
     }
 
-    let query = db.select().from(products).where(and(...conditions)).orderBy(desc(products.createdAt));
+    const baseQuery = db.select().from(products).where(and(...conditions)).orderBy(desc(products.createdAt));
 
-    if (params?.limit) {
-      query = query.limit(params.limit);
+    if (params?.limit && params?.offset) {
+      return await baseQuery.limit(params.limit).offset(params.offset);
+    } else if (params?.limit) {
+      return await baseQuery.limit(params.limit);
+    } else if (params?.offset) {
+      return await baseQuery.offset(params.offset);
     }
 
-    if (params?.offset) {
-      query = query.offset(params.offset);
-    }
-
-    return await query;
+    return await baseQuery;
   }
 
   async getProduct(id: string): Promise<Product | undefined> {

@@ -248,7 +248,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/orders', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const orders = await storage.getOrders();
+      const orders = await storage.getOrders(userId);
       res.json(orders);
     } catch (error) {
       console.error("Error fetching orders:", error);
@@ -269,55 +269,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Additional route - duplicate to be removed
   app.get('/api/admin/orders', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const orders = await storage.getOrders();
+      const orders = await storage.getOrders(userId);
       res.json(orders);
     } catch (error) {
       console.error("Error fetching orders:", error);
       res.status(500).json({ message: "Failed to fetch orders" });
-    }
-  });
-
-  app.get('/api/orders/:id', isAuthenticated, async (req, res) => {
-    try {
-      const order = await storage.getOrder(req.params.id);
-      if (!order) {
-        return res.status(404).json({ message: "Order not found" });
-      }
-      res.json(order);
-    } catch (error) {
-      console.error("Error fetching order:", error);
-      res.status(500).json({ message: "Failed to fetch order" });
-    }
-  });
-
-  app.post('/api/orders', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const { items, total, shippingAddress, paymentMethod } = req.body;
-      
-      const order = await storage.createOrder(
-        {
-          userId,
-          total,
-          shippingAddress,
-          paymentMethod,
-          status: 'pending',
-          paymentStatus: 'pending',
-        },
-        items
-      );
-      
-      // Clear cart after successful order
-      await storage.clearCart(userId);
-      
-      res.status(201).json(order);
-    } catch (error) {
-      console.error("Error creating order:", error);
-      res.status(500).json({ message: "Failed to create order" });
     }
   });
 

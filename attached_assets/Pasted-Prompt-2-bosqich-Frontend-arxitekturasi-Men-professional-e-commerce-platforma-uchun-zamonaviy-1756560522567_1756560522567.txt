@@ -1,0 +1,115 @@
+Prompt (2-bosqich — Frontend arxitekturasi):
+"Men professional e-commerce platforma uchun zamonaviy va ilovalarga qiyoslanadigan frontend arxitekturasini yaratmoqchiman. Iltimos, quyidagi talablarga mos ravishda to'liq frontend arxitektura hujjatini tayyorlang:
+
+🎯 Umumiy maqsad:
+Tez, responsiv, ishonchli va foydalanuvchilarni jalb qiluvchi frontend
+Zamonaviy texnologiyalardan foydalanish
+Oson kengaytiriladigan va maintainable kod
+🧰 Texnologiya stack:
+Framework: React.js (yoki Vue.js, agar Vue tanlansa)
+State Management: Redux Toolkit yoki Zustand
+Routing: React Router v6
+UI Library: TailwindCSS + shadcn/ui yoki Material UI
+Animatsiyalar: Framer Motion yoki GSAP
+Form Handling: React Hook Form
+HTTP Client: Axios yoki Fetch API
+Auth: JWT + Context API
+Deploy: Vercel yoki Netlify
+📁 Loyiha tuzilmasi (Folder Structure):
+
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+/src
+  /assets          // rasmlar, iconlar, shriftlar
+  /components      // umumiy komponentlar (Button, Card, Input)
+  /pages           // sahifalar (Home, Product, Cart, Checkout)
+  /features        // funksional komponentlar (cart, user, products)
+  /services        // API murojaatlari
+  /store           // Redux store
+  /hooks           // maxsus hooklar
+  /utils           // yordamchi funksiyalar
+  /routes          // routing fayllari
+  /theme           // dark/light mode, ranglar
+  /locales         // multi-til fayllari
+  App.js
+  main.js
+🧩 Asosiy komponentlar:
+Header: Logo, menyu, qidiruv, foydalanuvchi, savat
+Footer: Havolalar, ijtimoiy tarmoqlar, email obuna
+ProductCard: Mahsulot uchun card
+CartDrawer: Sidebar savat
+Modal: Login, sharh qoldirish, to'lov
+FilterSidebar: Filtrlash uchun sidebar
+LoadingSpinner: Yuklanayotgan animatsiya
+Toast: Xabarlar (muvaffaqiyat, xato)
+🔄 Routing tuzilmasi:
+/ – Bosh sahifa
+/products – Mahsulotlar ro'yxati
+/products/:id – Mahsulot ichki sahifasi
+/cart – Savat
+/checkout – Buyurtma berish
+/profile/* – Foydalanuvchi kabineti
+/profile/dashboard
+/profile/orders
+/profile/wishlist
+/profile/settings
+/blog – Blog sahifasi (agar kerak bo'lsa)
+/auth/* – Autentifikatsiya
+/auth/login
+/auth/register
+🗃️ State Management:
+Global state: Redux store
+userSlice – foydalanuvchi ma'lumotlari
+cartSlice – savat
+productSlice – mahsulotlar
+orderSlice – buyurtmalar
+Local state: useState, useReducer (kichik komponentlar uchun)
+🌐 Integratsiyalar:
+Backend API bilan bog'lanish (Axios orqali)
+Auth API – login, register, token olish
+Product API – mahsulotlarni olish, filtrlash
+Cart API – savatga qo'shish, o'chirish
+Order API – buyurtma yaratish, kuzatish
+Payment API – to'lov tizimlari bilan integratsiya
+🌍 Multi-til qo'llab-quvvatlash:
+i18next yoki react-i18next dan foydalanish
+locales/uz, locales/ru, locales/en papkalar
+Har bir matn uchun kalitlar
+🎨 UI/UX funksiyalar:
+Dark/Light mode toggle
+Skeleton loading mahsulotlar yuklanayotganda
+Pull-to-refresh
+Scroll animations
+Hover effects
+Responsive design (mobile-first)
+🧪 Testlash:
+Jest + React Testing Library
+Unit testlar asosiy komponentlar uchun
+E2E testlar (Cypress yoki Playwright)
+📦 Build & Deploy:
+Build command: npm run build
+Output: dist/ yoki build/ papka
+Deploy: Vercel/Netlify
+Environment variables: .env.production
+📋 Talablarga javob:
+Barcha texnologiyalar stackini sanab o'ting
+Loyiha tuzilmasini tushuntiring
+Asosiy komponentlar ro'yxati
+Routing sxemasini tushuntiring
+State management arxitekturasini izohlang
+Integratsiya nuqtalari
+Multi-til va dark/light mode qanday amalga oshiriladi?
+Iltimos, barcha talablarga mos ravishda professional frontend arxitektura hujjatini tayyorlang. Arxitektura zamonaviy, kengaytiriladigan va maintainable bo'lishi kerak." 
