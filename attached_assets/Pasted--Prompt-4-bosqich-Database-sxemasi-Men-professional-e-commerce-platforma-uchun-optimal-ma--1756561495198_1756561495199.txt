@@ -1,0 +1,118 @@
+🗃️ Prompt (4-bosqich — Database sxemasi):
+"Men professional e-commerce platforma uchun optimal ma'lumotlar bazasi sxemasini yaratmoqchiman. Oldinroq tayyorlangan backend arxitekturasi asosida, quyidagi talablarga mos ravishda PostgreSQL uchun Drizzle ORM da to'liq database sxema hujjatini tayyorlang.
+
+🎯 Umumiy maqsad:
+Ma'lumotlar o'rtasida to'g'ri bog'lanishlar
+Indekslar orqali tez so'rovlar
+Validatsiya va cheklovlar
+Kengaytiriladigan struktura
+🧰 Texnologiya stack:
+Database: PostgreSQL
+ORM: Drizzle ORM
+Validation: Zod (schema.ts faylida)
+Migration: Drizzle Kit
+📁 Loyiha tuzilmasi (Database fayllari):
+
+
+1
+2
+3
+4
+5
+/shared
+  schema.ts       // barcha jadvallar va ular orasidagi bog'lanishlar
+/drizzle
+  meta/           // migratsiya meta ma'lumotlar
+  0001_init.sql   // migratsiya fayllar
+🗃️ Asosiy jadvallar (Tables):
+1. Foydalanuvchilar (users):
+id – UUID, PK
+username – STRING, UNIQUE, NOT NULL
+email – STRING, UNIQUE, NOT NULL
+password_hash – STRING (agar Replit Auth ishlatmasa)
+full_name – STRING
+phone – STRING (ixtiyoriy)
+role – ENUM ('user', 'admin'), DEFAULT 'user'
+created_at – TIMESTAMP, DEFAULT NOW()
+updated_at – TIMESTAMP
+2. Kategoriyalar (categories):
+id – UUID, PK
+name – STRING, NOT NULL
+slug – STRING, UNIQUE, NOT NULL
+description – TEXT
+image_url – STRING
+parent_id – UUID (o'ziga o'zini ko'rsatadi, subkategoriyalar uchun)
+created_at – TIMESTAMP, DEFAULT NOW()
+3. Mahsulotlar (products):
+id – UUID, PK
+name – STRING, NOT NULL
+slug – STRING, UNIQUE, NOT NULL
+description – TEXT
+price – DECIMAL(10, 2), NOT NULL
+compare_price – DECIMAL(10, 2) (chegirma oldidagi narx)
+sku – STRING, UNIQUE
+stock_quantity – INTEGER, DEFAULT 0
+category_id – UUID, FK (categories.id)
+image_urls – TEXT[] (bir nechta rasm)
+is_active – BOOLEAN, DEFAULT true
+created_at – TIMESTAMP, DEFAULT NOW()
+updated_at – TIMESTAMP
+4. Savat (cart_items):
+id – UUID, PK
+user_id – UUID, FK (users.id), NOT NULL
+product_id – UUID, FK (products.id), NOT NULL
+quantity – INTEGER, DEFAULT 1
+created_at – TIMESTAMP, DEFAULT NOW()
+UNIQUE (user_id, product_id)
+5. Buyurtmalar (orders):
+id – UUID, PK
+user_id – UUID, FK (users.id), NOT NULL
+total_amount – DECIMAL(10, 2), NOT NULL
+status – ENUM ('pending', 'processing', 'shipped', 'delivered', 'cancelled'), DEFAULT 'pending'
+shipping_address – JSONB (to'liq manzil)
+payment_method – STRING
+payment_status – ENUM ('pending', 'paid', 'failed'), DEFAULT 'pending'
+created_at – TIMESTAMP, DEFAULT NOW()
+updated_at – TIMESTAMP
+6. Buyurtma mahsulotlari (order_items):
+id – UUID, PK
+order_id – UUID, FK (orders.id), NOT NULL
+product_id – UUID, FK (products.id), NOT NULL
+quantity – INTEGER, NOT NULL
+price – DECIMAL(10, 2), NOT NULL (sotilgan narx)
+7. Sevimlilar (wishlist):
+id – UUID, PK
+user_id – UUID, FK (users.id), NOT NULL
+product_id – UUID, FK (products.id), NOT NULL
+created_at – TIMESTAMP, DEFAULT NOW()
+UNIQUE (user_id, product_id)
+🔗 Bog'lanishlar (Relations):
+Har bir bog'lanish Drizzle ORM da relations orqali belgilansin
+Masalan: users ↔ orders (one-to-many)
+orders ↔ order_items (one-to-many)
+products ↔ order_items (one-to-many)
+categories ↔ products (one-to-many)
+🔍 Indekslar:
+users.email – UNIQUE index
+users.username – UNIQUE index
+products.slug – UNIQUE index
+products.category_id – index
+orders.user_id – index
+cart_items.user_id – index
+wishlist.user_id – index
+🛡️ Validatsiya:
+Har bir maydon uchun Zod schema orqali validatsiya
+Masalan: z.string().email(), z.number().positive()
+schema.ts faylida barcha validatsiyalar bo'lsin
+📦 Migratsiyalar:
+Drizzle Kit orqali migratsiya fayllari yaratilsin
+npx drizzle-kit generate:pg komandasi
+Migratsiyalarni tartib bilan bajarish mumkin bo'lsin
+📋 Talablarga javob:
+Barcha jadvallar va ularning maydonlarini sanab o'ting
+Har bir jadval uchun PK, FK, UNIQUE, DEFAULT qiymatlarni belgilang
+Bog'lanishlarni tushuntiring
+Indekslar ro'yxatini bering
+Zod validatsiyalarni izohlang
+Migratsiya jarayonini tushuntiring
+Iltimos, barcha talablarga mos ravishda professional database sxemasini yarating. Sxema optimal, kengaytiriladigan va xavfsiz bo'lishi kerak." 
